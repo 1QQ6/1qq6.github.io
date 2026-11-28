@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<header class="cover">
+  <div class="cover-copy">
+    <h1>个人手记</h1>
+    <p>{{ site.author | escape }} 的个人博客</p>
+  </div>
+  <img class="fold" src="{{ '/assets/fold.webp' | relative_url }}" width="1200" height="803" alt="">
+</header>
+<section class="archive" aria-labelledby="articles">
+  <div class="archive-heading">
+    <h2 id="articles">文章目录</h2>
+    <span>共 {{ site.posts | size }} 篇</span>
+  </div>
+  {% for post in site.posts %}
+  <article class="entry">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    <div class="entry-text">
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+      <p>{{ post.description | default: post.excerpt | strip_html | strip | truncate: 100 | escape }}</p>
+    </div>
+  </article>
+  {% else %}
+  <p>第一篇手记正在准备中。</p>
+  {% endfor %}
+</section>
