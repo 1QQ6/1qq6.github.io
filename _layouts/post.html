@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="post">
+  <a class="back-link" href="{{ '/' | relative_url }}#articles">返回文章目录</a>
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="byline"><span>{{ site.author | escape }}</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></div>
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>
